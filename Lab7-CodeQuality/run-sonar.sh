@@ -14,13 +14,19 @@ set -euo pipefail
 
 SONAR_HOST="${SONAR_HOST:-http://localhost:9000}"
 PROJECT_KEY="${PROJECT_KEY:-MyApp}"
-SCANNER_VERSION="${SCANNER_VERSION:-8.0.0.52574}"
+# Версию сканера можно зафиксировать: export SCANNER_VERSION=10.2.1.1211
+SCANNER_VERSION="${SCANNER_VERSION:-}"
 
 # --- 1. Установка SonarScanner for .NET, если его нет ---
+export PATH="$PATH:$HOME/.dotnet/tools"
 if ! command -v dotnet-sonarscanner >/dev/null 2>&1; then
-  echo ">>> Устанавливаю dotnet-sonarscanner ${SCANNER_VERSION}"
-  dotnet tool install --global dotnet-sonarscanner --version "${SCANNER_VERSION}"
-  export PATH="$PATH:$HOME/.dotnet/tools"
+  if [ -n "${SCANNER_VERSION}" ]; then
+    echo ">>> Устанавливаю dotnet-sonarscanner ${SCANNER_VERSION}"
+    dotnet tool install --global dotnet-sonarscanner --version "${SCANNER_VERSION}"
+  else
+    echo ">>> Устанавливаю последнюю версию dotnet-sonarscanner"
+    dotnet tool install --global dotnet-sonarscanner
+  fi
 fi
 
 # --- 2. Тесты с покрытием (coverlet -> OpenCover) ---
