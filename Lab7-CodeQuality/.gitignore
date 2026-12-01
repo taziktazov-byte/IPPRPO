@@ -1,0 +1,7 @@
+bin/
+obj/
+coverage.opencover.xml
+coverage.json
+*.user
+.vs/
+.scannerwork/

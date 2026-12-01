@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>MSBuildExample</RootNamespace>
+    <AssemblyName>MSBuildExample</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ConfigFileName>App.config</ConfigFileName>
+  </PropertyGroup>
+
+  <!--
+    Лабораторная работа №4, вариант 2.
+    Задание: при конфигурации Debug выводится одно сообщение, при Release — другое.
+    Сообщения задаются свойствами ниже, чтобы текст не был «зашит» в таргет.
+  -->
+  <PropertyGroup>
+    <BuildMessage Condition="'$(Configuration)' == 'Debug'">Сборка в режиме Debug: включена отладочная информация, оптимизации отключены.</BuildMessage>
+    <BuildMessage Condition="'$(Configuration)' == 'Release'">Сборка в режиме Release: код оптимизирован, отладочная информация отключена.</BuildMessage>
+    <BuildMessage Condition="'$(BuildMessage)' == ''">Неизвестная конфигурация '$(Configuration)': ожидались Debug или Release.</BuildMessage>
+  </PropertyGroup>
+
+  <!-- Таргет до компиляции: печатает сообщение, зависящее от конфигурации -->
+  <Target Name="ShowConfigurationMessage" BeforeTargets="CoreCompile">
+    <Message Text="$(BuildMessage)" Importance="high" />
+    <Message Text="Версия SDK: $(NETCoreSdkVersion)" Importance="normal" />
+  </Target>
+
+  <!--
+    Дополнительно: для каждой конфигурации свой набор предупреждений компилятора,
+    чтобы разница между Debug и Release была видна не только в тексте сообщения.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);DEBUG_BUILD</DefineConstants>
+    <NoWarn>$(NoWarn);CS0168</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DefineConstants>$(DefineConstants);RELEASE_BUILD</DefineConstants>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

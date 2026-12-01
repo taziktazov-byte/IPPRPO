@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.suo
+TestResults/
+coverage.opencover.xml
+coverage.json
+
+# SonarScanner
+.scannerwork/
+
+# OS / IDE
+.DS_Store
+.idea/
