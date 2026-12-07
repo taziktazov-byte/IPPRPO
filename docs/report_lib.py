@@ -435,3 +435,28 @@ def toc(doc):
     _add_field(paragraph, ' TOC \\o "1-3" \\h \\z \\u ',
                placeholder='Содержание обновляется в Word: выделить всё (Ctrl+A) и нажать F9')
     return paragraph
+
+def figure(doc, image_path, caption, number=None, width_cm=14.0):
+    """Рисунок по центру и подпись под ним (4.3.4): «Рисунок N.N – Название»."""
+    paragraph = doc.add_paragraph()
+    pf = paragraph.paragraph_format
+    pf.first_line_indent = Cm(0)
+    pf.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf.line_spacing = 1.0
+    pf.space_before = Pt(6)
+    pf.space_after = Pt(3)
+    pf.keep_with_next = True
+    run = paragraph.add_run()
+    run.add_picture(image_path, width=Cm(width_cm))
+
+    cap = doc.add_paragraph()
+    pf = cap.paragraph_format
+    pf.first_line_indent = Cm(0)
+    pf.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf.line_spacing = 1.0
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(9)
+    prefix = f'Рисунок {number} – ' if number else ''
+    run = cap.add_run(prefix + caption)
+    _set_run_fonts(run, size=14)
+    return cap
