@@ -6,14 +6,22 @@ from docx.shared import Cm, Pt
 
 import report_lib as rl
 
-# Данные для титульного листа. Поля с прочерками заполняются вручную
-# (или подставляются в одном месте, если данные пришлют).
+# Данные для титульного листа (образец кафедры). При необходимости
+# правятся в одном месте — пересобрать: python3 docs/build_all.py
 TITLE = {
-    'ministry': 'МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ',
-    'university': 'Учреждение образования\n«Полесский государственный университет»',
-    'chair': 'Кафедра ______________________________',
-    'discipline': '____________________________',
-    'city': 'Пинск',
+    'ministry1': 'МИНИСТЕРСТВО ОБРАЗОВАНИЯ РЕСПУБЛИКИ БЕЛАРУСЬ',
+    'ministry2': 'УЧРЕЖДЕНИЕ ОБРАЗОВАНИЯ',
+    'university': '«ПОЛЕССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»',
+    'faculty': 'Факультет инженерный',
+    'chair': 'Кафедра информационных технологий и интеллектуальных систем',
+    'speciality': 'Специальность информационные системы и технологии',
+    'specialization': 'Специализация информационные технологии финансово-кредитной системы',
+    'student_group': 'Студент специальности информационные системы\n'
+                     'и технологии 3 курс, группа 24ИП-3',
+    'student_name': 'С.В. Антипов',
+    'teacher_role': 'Научный руководитель:\nАссистент',
+    'teacher_name': 'А.В. Лемешевский',
+    'city': 'ПИНСК',
     'year': '2026',
 }
 
@@ -44,35 +52,98 @@ def _spacer(doc, count=1):
         run.font.size = Pt(14)
 
 
-def title_page(doc, lab_number, lab_title):
-    """Титульный лист отчёта по лабораторной работе."""
-    _centered(doc, TITLE['ministry'], size=14)
-    _centered(doc, TITLE['university'], size=14)
-    _centered(doc, TITLE['chair'], size=14)
-    _spacer(doc, 3)
-    _centered(doc, 'ОТЧЁТ', size=16, bold=True)
-    _centered(doc, f'по лабораторной работе № {lab_number}', size=14)
-    _centered(doc, f'по дисциплине «{TITLE["discipline"]}»', size=14)
-    _centered(doc, 'на тему:', size=14)
-    _centered(doc, lab_title, size=14, bold=True)
-    _spacer(doc, 4)
-
-    left = doc.add_paragraph()
-    pf = left.paragraph_format
+def _aligned(doc, text, alignment=WD_ALIGN_PARAGRAPH.LEFT, left_indent=0.0,
+             size=14, bold=False, spacing=1.0):
+    paragraph = doc.add_paragraph()
+    pf = paragraph.paragraph_format
     pf.first_line_indent = Cm(0)
-    pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    pf.left_indent = Cm(rl.TEXT_WIDTH_CM / 2)
-    pf.line_spacing = 1.5
-    for line in ('Выполнил:', 'студент группы ____________',
-                 '____________________________', '',
-                 'Проверил:', '____________________________'):
-        run = left.add_run(line)
+    pf.left_indent = Cm(left_indent)
+    pf.alignment = alignment
+    pf.line_spacing = spacing
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(0)
+    lines = text.split('\n')
+    for index, line in enumerate(lines):
+        run = paragraph.add_run(line)
         run.font.name = rl.FONT
-        run.font.size = Pt(14)
-        if line != '____________________________':
+        run.font.size = Pt(size)
+        run.font.bold = bold
+        if index < len(lines) - 1:
             run.add_break()
+    return paragraph
 
-    _spacer(doc, 4)
+
+def _signature_block(doc, role, name, date='«____» ______________ 2026'):
+    """Строка подписи: роль слева, линия для подписи, ФИО и дата справа."""
+    from docx.enum.table import WD_ALIGN_VERTICAL
+
+    table = doc.add_table(rows=1, cols=3)
+    table.autofit = False
+    for cell, width in zip(table.rows[0].cells, (7.4, 3.8, 5.3)):
+        cell.width = Cm(width)
+        cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+
+    def write(cell, text, alignment=WD_ALIGN_PARAGRAPH.LEFT, size=13,
+              spacing=1.0):
+        cell.text = ''
+        paragraph = cell.paragraphs[0]
+        pf = paragraph.paragraph_format
+        pf.first_line_indent = Cm(0)
+        pf.line_spacing = spacing
+        pf.space_before = Pt(0)
+        pf.space_after = Pt(0)
+        pf.alignment = alignment
+        lines = text.split('\n')
+        for index, line in enumerate(lines):
+            run = paragraph.add_run(line)
+            run.font.name = rl.FONT
+            run.font.size = Pt(size)
+            if index < len(lines) - 1:
+                run.add_break()
+
+    write(table.rows[0].cells[0], role)
+    write(table.rows[0].cells[1], '________________',
+          WD_ALIGN_PARAGRAPH.CENTER)
+    write(table.rows[0].cells[2], name + '\n' + date, size=12)
+
+    caption = doc.add_paragraph()
+    pf = caption.paragraph_format
+    pf.first_line_indent = Cm(0)
+    pf.left_indent = Cm(7.6)
+    pf.line_spacing = 1.0
+    pf.space_before = Pt(2)
+    pf.space_after = Pt(0)
+    pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    run = caption.add_run('(подпись)')
+    run.font.name = rl.FONT
+    run.font.size = Pt(9)
+
+
+def title_page(doc, lab_number, lab_title):
+    """Титульный лист по образцу кафедры ИТиИС ПолесГУ."""
+    _centered(doc, TITLE['ministry1'], size=14, bold=True)
+    _centered(doc, TITLE['ministry2'], size=14, bold=True)
+    _centered(doc, TITLE['university'], size=14, bold=True)
+    _spacer(doc, 2)
+
+    info = '\n'.join([
+        TITLE['faculty'],
+        TITLE['chair'],
+        TITLE['speciality'],
+        TITLE['specialization'],
+    ])
+    _aligned(doc, info, size=13)
+
+    _spacer(doc, 6)
+    _centered(doc, f'Отчет по лабораторной работе №{lab_number}', size=14,
+              bold=True)
+
+    _spacer(doc, 9)
+    _signature_block(doc, TITLE['student_group'], TITLE['student_name'])
+    _spacer(doc, 1)
+    _signature_block(doc, TITLE['teacher_role'], TITLE['teacher_name'])
+
+    _spacer(doc, 5)
     _centered(doc, f'{TITLE["city"]} {TITLE["year"]}', size=14)
 
 
