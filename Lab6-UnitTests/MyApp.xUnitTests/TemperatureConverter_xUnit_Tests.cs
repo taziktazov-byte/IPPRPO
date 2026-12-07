@@ -63,7 +63,8 @@ namespace MyApp.xUnitTests
         public void CelsiusToFahrenheit_AbsoluteZero_ReturnsMinus459Point67()
         {
             // Нижняя допустимая граница: -273.15 °C = -459.67 °F
-            var result = _sut.CelsiusToFahrenheit(TemperatureConverter.AbsoluteZeroCelsius);
+            var result =
+                _sut.CelsiusToFahrenheit(TemperatureConverter.AbsoluteZeroCelsius);
 
             Assert.Equal(-459.67, result, 10);
         }
@@ -82,7 +83,8 @@ namespace MyApp.xUnitTests
         [Fact]
         public void CelsiusToFahrenheit_NaN_ThrowsArgumentException()
         {
-            Assert.Throws<ArgumentException>(() => _sut.CelsiusToFahrenheit(double.NaN));
+            Assert.Throws<ArgumentException>(
+                () => _sut.CelsiusToFahrenheit(double.NaN));
         }
 
         // --- Параметризованный тест ---
@@ -94,7 +96,8 @@ namespace MyApp.xUnitTests
         [InlineData(37, 98.6)]
         [InlineData(20, 68)]
         [InlineData(1_000, 1_832)]
-        public void CelsiusToFahrenheit_TableOfValues_ReturnsExpected(double celsius, double expected)
+        public void CelsiusToFahrenheit_TableOfValues_ReturnsExpected(
+            double celsius, double expected)
         {
             var result = _sut.CelsiusToFahrenheit(celsius);
 
@@ -107,7 +110,8 @@ namespace MyApp.xUnitTests
         [InlineData(32, 0)]
         [InlineData(212, 100)]
         [InlineData(-40, -40)]
-        public void FahrenheitToCelsius_KnownPoints_ReturnsExpected(double fahrenheit, double expected)
+        public void FahrenheitToCelsius_KnownPoints_ReturnsExpected(
+            double fahrenheit, double expected)
         {
             var result = _sut.FahrenheitToCelsius(fahrenheit);
 

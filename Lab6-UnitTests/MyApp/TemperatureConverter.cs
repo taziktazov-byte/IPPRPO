@@ -22,7 +22,8 @@ namespace MyApp
         public double CelsiusToFahrenheit(double celsius)
         {
             if (double.IsNaN(celsius))
-                throw new ArgumentException("Температура не может быть NaN.", nameof(celsius));
+                throw new ArgumentException(
+                    "Температура не может быть NaN.", nameof(celsius));
 
             if (celsius < AbsoluteZeroCelsius)
                 throw new ArgumentOutOfRangeException(
@@ -39,7 +40,8 @@ namespace MyApp
         public double FahrenheitToCelsius(double fahrenheit)
         {
             if (double.IsNaN(fahrenheit))
-                throw new ArgumentException("Температура не может быть NaN.", nameof(fahrenheit));
+                throw new ArgumentException(
+                    "Температура не может быть NaN.", nameof(fahrenheit));
 
             return (fahrenheit - 32.0) * 5.0 / 9.0;
         }

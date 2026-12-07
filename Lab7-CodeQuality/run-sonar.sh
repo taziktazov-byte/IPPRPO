@@ -10,7 +10,7 @@
 # Запуск:                       ./run-sonar.sh
 set -euo pipefail
 
-: "${SONAR_TOKEN:?Не задан SONAR_TOKEN. Получите токен в SonarQube: My Account -> Security}"
+: "${SONAR_TOKEN:?Не задан SONAR_TOKEN. Токен: My Account -> Security}"
 
 SONAR_HOST="${SONAR_HOST:-http://localhost:9000}"
 PROJECT_KEY="${PROJECT_KEY:-MyApp}"

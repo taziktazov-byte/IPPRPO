@@ -16,32 +16,40 @@ namespace MyApp
         private const double FahrenheitOffset = 32.0;
 
         /// <summary>
-        /// Переводит температуру из градусов Цельсия в градусы Фаренгейта (F = C * 9/5 + 32).
+        /// Переводит температуру из градусов Цельсия в градусы Фаренгейта
+        /// (F = C * 9/5 + 32).
         /// </summary>
         /// <param name="celsius">Температура в градусах Цельсия.</param>
         /// <returns>Температура в градусах Фаренгейта.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Температура ниже абсолютного нуля.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Температура ниже абсолютного нуля.
+        /// </exception>
         public double CelsiusToFahrenheit(double celsius)
         {
             if (double.IsNaN(celsius))
-                throw new ArgumentException("Температура не может быть NaN.", nameof(celsius));
+                throw new ArgumentException(
+                    "Температура не может быть NaN.", nameof(celsius));
 
             if (celsius < AbsoluteZeroCelsius)
                 throw new ArgumentOutOfRangeException(
-                    nameof(celsius), celsius, "Температура не может быть ниже абсолютного нуля.");
+                    nameof(celsius),
+                    celsius,
+                    "Температура не может быть ниже абсолютного нуля.");
 
             return (celsius * CelsiusToFahrenheitFactor) + FahrenheitOffset;
         }
 
         /// <summary>
-        /// Переводит температуру из градусов Фаренгейта в градусы Цельсия (C = (F - 32) * 5/9).
+        /// Переводит температуру из градусов Фаренгейта в градусы Цельсия
+        /// (C = (F - 32) * 5/9).
         /// </summary>
         /// <param name="fahrenheit">Температура в градусах Фаренгейта.</param>
         /// <returns>Температура в градусах Цельсия.</returns>
         public double FahrenheitToCelsius(double fahrenheit)
         {
             if (double.IsNaN(fahrenheit))
-                throw new ArgumentException("Температура не может быть NaN.", nameof(fahrenheit));
+                throw new ArgumentException(
+                    "Температура не может быть NaN.", nameof(fahrenheit));
 
             return (fahrenheit - FahrenheitOffset) / CelsiusToFahrenheitFactor;
         }

@@ -70,7 +70,8 @@ namespace MyApp.Tests
         [Fact]
         public void Variance_EmptyCollection_Throws()
         {
-            Assert.Throws<ArgumentException>(() => _sut.Variance(Array.Empty<double>()));
+            Assert.Throws<ArgumentException>(
+                () => _sut.Variance(Array.Empty<double>()));
         }
 
         [Fact]

@@ -53,13 +53,15 @@ namespace MyApp.Tests
         [Fact]
         public void Constructor_NullRepository_Throws()
         {
-            Assert.Throws<ArgumentNullException>(() => new OrderValidator(null!, _logger.Object));
+            Assert.Throws<ArgumentNullException>(
+                () => new OrderValidator(null!, _logger.Object));
         }
 
         [Fact]
         public void Constructor_NullLogger_Throws()
         {
-            Assert.Throws<ArgumentNullException>(() => new OrderValidator(_repository.Object, null!));
+            Assert.Throws<ArgumentNullException>(
+                () => new OrderValidator(_repository.Object, null!));
         }
     }
 }

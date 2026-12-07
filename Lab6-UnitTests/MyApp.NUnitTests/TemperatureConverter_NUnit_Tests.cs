@@ -62,7 +62,8 @@ namespace MyApp.NUnitTests
         [Test]
         public void CelsiusToFahrenheit_AbsoluteZero_ShouldReturnMinus459Point67()
         {
-            var result = _sut.CelsiusToFahrenheit(TemperatureConverter.AbsoluteZeroCelsius);
+            var result =
+                _sut.CelsiusToFahrenheit(TemperatureConverter.AbsoluteZeroCelsius);
 
             Assert.That(result, Is.EqualTo(-459.67).Within(1e-10));
         }
@@ -79,7 +80,8 @@ namespace MyApp.NUnitTests
         [Test]
         public void CelsiusToFahrenheit_NaN_ShouldThrow()
         {
-            Assert.Throws<ArgumentException>(() => _sut.CelsiusToFahrenheit(double.NaN));
+            Assert.Throws<ArgumentException>(
+                () => _sut.CelsiusToFahrenheit(double.NaN));
         }
 
         // --- Параметризованные тесты ---
@@ -90,7 +92,8 @@ namespace MyApp.NUnitTests
         [TestCase(37, 98.6)]
         [TestCase(20, 68)]
         [TestCase(1000, 1832)]
-        public void CelsiusToFahrenheit_TableOfValues_ShouldReturnExpected(double celsius, double expected)
+        public void CelsiusToFahrenheit_TableOfValues_ShouldReturnExpected(
+            double celsius, double expected)
         {
             var result = _sut.CelsiusToFahrenheit(celsius);
 
@@ -100,7 +103,8 @@ namespace MyApp.NUnitTests
         [TestCase(32, 0)]
         [TestCase(212, 100)]
         [TestCase(-40, -40)]
-        public void FahrenheitToCelsius_KnownPoints_ShouldReturnExpected(double fahrenheit, double expected)
+        public void FahrenheitToCelsius_KnownPoints_ShouldReturnExpected(
+            double fahrenheit, double expected)
         {
             var result = _sut.FahrenheitToCelsius(fahrenheit);
 

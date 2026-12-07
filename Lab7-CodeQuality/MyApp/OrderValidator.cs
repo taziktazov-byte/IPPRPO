@@ -11,8 +11,10 @@ namespace MyApp
 
         public OrderValidator(IOrderRepository repository, ILogger logger)
         {
-            _repository = repository ?? throw new ArgumentNullException(nameof(repository));
-            _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+            _repository = repository
+                ?? throw new ArgumentNullException(nameof(repository));
+            _logger = logger
+                ?? throw new ArgumentNullException(nameof(logger));
         }
 
         /// <summary>Проверяет заказ и пишет причину отказа в лог.</summary>

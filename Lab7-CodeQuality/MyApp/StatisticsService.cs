@@ -12,7 +12,8 @@ namespace MyApp
             ArgumentNullException.ThrowIfNull(values);
 
             if (values.Count == 0)
-                throw new ArgumentException("Набор данных не может быть пустым.", nameof(values));
+                throw new ArgumentException(
+                    "Набор данных не может быть пустым.", nameof(values));
 
             double sum = 0;
             foreach (var value in values)
@@ -29,7 +30,8 @@ namespace MyApp
             ArgumentNullException.ThrowIfNull(values);
 
             if (values.Count == 0)
-                throw new ArgumentException("Набор данных не может быть пустым.", nameof(values));
+                throw new ArgumentException(
+                    "Набор данных не может быть пустым.", nameof(values));
 
             var sorted = values.OrderBy(v => v).ToArray();
             int middle = sorted.Length / 2;
@@ -48,7 +50,8 @@ namespace MyApp
             ArgumentNullException.ThrowIfNull(values);
 
             if (values.Count == 0)
-                throw new ArgumentException("Набор данных не может быть пустым.", nameof(values));
+                throw new ArgumentException(
+                    "Набор данных не может быть пустым.", nameof(values));
 
             if (values.Count == 1)
                 return 0;
@@ -65,7 +68,8 @@ namespace MyApp
             ArgumentNullException.ThrowIfNull(values);
 
             if (values.Count == 0)
-                throw new ArgumentException("Набор данных не может быть пустым.", nameof(values));
+                throw new ArgumentException(
+                    "Набор данных не может быть пустым.", nameof(values));
 
             return values.Max();
         }

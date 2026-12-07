@@ -16,9 +16,12 @@
     Сообщения задаются свойствами ниже, чтобы текст не был «зашит» в таргет.
   -->
   <PropertyGroup>
-    <BuildMessage Condition="'$(Configuration)' == 'Debug'">Сборка в режиме Debug: включена отладочная информация, оптимизации отключены.</BuildMessage>
-    <BuildMessage Condition="'$(Configuration)' == 'Release'">Сборка в режиме Release: код оптимизирован, отладочная информация отключена.</BuildMessage>
-    <BuildMessage Condition="'$(BuildMessage)' == ''">Неизвестная конфигурация '$(Configuration)': ожидались Debug или Release.</BuildMessage>
+    <BuildMessage Condition="'$(Configuration)' == 'Debug'">Сборка в режиме Debug:
+      включена отладочная информация, оптимизации отключены.</BuildMessage>
+    <BuildMessage Condition="'$(Configuration)' == 'Release'">Сборка в режиме Release:
+      код оптимизирован, отладочная информация отключена.</BuildMessage>
+    <BuildMessage Condition="'$(BuildMessage)' == ''">Неизвестная конфигурация
+      '$(Configuration)': ожидались Debug или Release.</BuildMessage>
   </PropertyGroup>
 
   <!-- Таргет до компиляции: печатает сообщение, зависящее от конфигурации -->

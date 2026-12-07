@@ -27,7 +27,8 @@ namespace MyApp
             bool hasLower = password.Any(char.IsLower);
             bool hasSpecial = password.Any(c => !char.IsLetterOrDigit(c));
 
-            if (password.Length >= StrongLength && hasDigit && hasUpper && hasLower && hasSpecial)
+            if (password.Length >= StrongLength
+                && hasDigit && hasUpper && hasLower && hasSpecial)
                 return PasswordStrength.Strong;
 
             if (hasDigit && hasUpper && hasLower)
@@ -36,7 +37,10 @@ namespace MyApp
             return PasswordStrength.Weak;
         }
 
-        /// <summary>Проверяет, что пароль соответствует хотя бы среднему уровню.</summary>
-        public bool IsAcceptable(string? password) => Evaluate(password) != PasswordStrength.Weak;
+        /// <summary>
+        /// Проверяет, что пароль соответствует хотя бы среднему уровню.
+        /// </summary>
+        public bool IsAcceptable(string? password)
+            => Evaluate(password) != PasswordStrength.Weak;
     }
 }

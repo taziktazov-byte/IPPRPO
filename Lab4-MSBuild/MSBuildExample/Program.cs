@@ -12,12 +12,15 @@ namespace MSBuildExample
         {
             Console.WriteLine("MSBuildExample запущен.");
             Console.WriteLine($"Конфигурация: {GetConfiguration()}");
-            Console.WriteLine("Сообщение о конфигурации печатается MSBuild-таргетом ShowConfigurationMessage во время сборки.");
+            Console.WriteLine(
+                "Сообщение о конфигурации печатает таргет ShowConfigurationMessage "
+                + "во время сборки.");
         }
 
         /// <summary>
         /// Возвращает конфигурацию, с которой был собран проект.
-        /// Символы DEBUG_BUILD / RELEASE_BUILD задаются в .csproj через DefineConstants.
+        /// Символы DEBUG_BUILD / RELEASE_BUILD задаются в .csproj
+        /// через DefineConstants.
         /// </summary>
         public static string GetConfiguration()
         {
